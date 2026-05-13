@@ -1,0 +1,27 @@
+# Save this file as: .github/workflows/hello.yml
+# This is the simplest GitHub Actions workflow possible.
+
+name: Hello World          # Name shown in GitHub UI
+
+on:
+  push:                    # Trigger: runs whenever you push to main
+    branches: [main]
+
+jobs:                      # A workflow has one or more jobs
+  say-hello:               # Job name (you choose it)
+    runs-on: ubuntu-latest # The virtual machine to run on
+
+    steps:                 # Ordered list of tasks inside the job
+      - name: Print a message
+        run: echo "Hello, GitHub Actions!"
+
+      - name: Show date and user
+        run: |
+          date
+          whoami
+
+      - name: Use GitHub context
+        run: |
+          echo "Triggered by : ${{ github.actor }}"
+          echo "On branch    : ${{ github.ref_name }}"
+          echo "Commit SHA   : ${{ github.sha }}"

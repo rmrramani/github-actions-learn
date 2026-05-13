@@ -1,0 +1,31 @@
+# .github/workflows/hello_world.yml
+# LEVEL 1 — Your first GitHub Actions workflow
+
+name: Hello World
+
+# Triggers: when does this workflow run?
+on:
+  push:                        # run on every push
+    branches: [main]
+  pull_request:                # run on pull requests to main
+    branches: [main]
+  workflow_dispatch:           # allow manual trigger from GitHub UI
+
+# A workflow is made of jobs
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest     # the machine type to run on
+
+    steps:
+      - name: Print hello
+        run: echo "Hello, GitHub Actions!"
+
+      - name: Multi-line commands
+        run: |
+          echo "Step 1: Show date"
+          date
+          echo "Step 2: Show who I am"
+          whoami
+
+      - name: Use an expression
+        run: echo "Triggered by ${{ github.actor }} on branch ${{ github.ref_name }}"
